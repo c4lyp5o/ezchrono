@@ -7,3 +7,7 @@ client/
 .env
 RELEASE_NOTES.md
 node_modules/
+
+# local Docker Compose deployment (from compose.example.yml)
+compose.yml
+ezchrono-data/

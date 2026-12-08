@@ -44,14 +44,32 @@ Set `EZCHRONO_ALLOW_PRIVATE_TARGETS` only for local development. Never set it on
 
 Default quota for new users: 5 jobs, 288 runs per 24 hours, 300 seconds minimum interval. Admins change these per user.
 
-## Docker
+## Run with Docker Compose
 
-```bash
-cp compose.example.yml compose.yml   # set admin email and password
-docker compose up -d
-```
+1. Copy the example compose file and the settings file:
 
-The image listens on 5100 and keeps all state under `/data` (mount it, e.g. `./data:/data`). The health check is `GET /api/v1/health`.
+   ```bash
+   cp compose.example.yml compose.yml
+   cp .env.example .env
+   ```
+
+2. Fill in `.env`: at least `EZCHRONO_ADMIN_EMAIL` and `EZCHRONO_ADMIN_PASSWORD`.
+3. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+You should see ezchrono at http://localhost:5100. Its data lives in `./ezchrono-data`; back that folder up.
+
+The health check is `GET /api/v1/health`.
+
+## Run behind a reverse proxy
+
+ezchrono works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5100 of the container.
+
+- **HTTPS**: sign-in sets a `Secure` cookie, so serve ezchrono over HTTPS.
+- **Client IP**: nothing to set. ezchrono does not use the client address.
 
 ## Security notes
 
