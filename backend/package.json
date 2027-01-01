@@ -1,6 +1,6 @@
 {
 	"name": "ezchrono-backend",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -11,13 +11,12 @@
 	},
 	"dependencies": {
 		"@elysiajs/openapi": "^1.4.17",
-		"@elysiajs/static": "^1.4.12",
-		"croner": "^11.1.0",
+		"croner": "^11.2.2",
 		"deadslog": "^2.0.0",
-		"elysia": "^1.4.32"
+		"elysia": "^1.4.34"
 	},
 	"devDependencies": {
 		"@types/bun": "^1.4.5",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	}
 }
